@@ -1,7 +1,7 @@
 import time
 import requests
 
-ITERATIONS = 1000000
+ITERATIONS = 10000
 
 TCP_IP = 'localhost'
 TCP_PORT = 8036
@@ -10,7 +10,7 @@ BUFFER_SIZE = 2 ** 14
 results = []
 for i in range(ITERATIONS):
     start = time.time()
-    r = requests.get("http://localhost:15365")
+    r = requests.get("http://127.0.0.1:15389", timeout=100)
     end = time.time()
     result = end - start
     print('Request {}/{}: {}s'.format(i + 1, ITERATIONS, result))
